@@ -19,7 +19,6 @@ vim.opt.expandtab = true	        -- Set tabs as white space
 vim.opt.softtabstop = 4		        -- Set multiple spaces as a tab
 vim.opt.shiftwidth = 4              -- Set width size for autoindent
 vim.opt.clipboard = "unnamedplus"   -- Yank to clipboard
-
 -- }}}
 
 -- LEADERS -- {{{
@@ -72,6 +71,7 @@ vim.keymap.set('','<Right>','<nop>',{desc = 'deactivate arrows'})
 -- AUTOCMD -- {{{
 local generalSettingsGroup = vim.api.nvim_create_augroup('General settings', {clear = true})
 
+--comments --------------------------------- {{{
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "c",
     callback = function()
@@ -107,9 +107,43 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
     group=generalSettingsGroup,
 })
+--}}}
 
---lua fold --------------------------------- {{{
+--foldmethods --------------------------------- {{{
 local marker = vim.api.nvim_create_augroup('Marker Settings', {clear = true})
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "c",
+    callback = function()
+        vim.opt_local.foldmethod = "syntax"
+    end,
+    group=marker,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "cpp",
+    callback = function()
+        vim.opt_local.foldmethod = "syntax"
+    end,
+    group=marker,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "h",
+    callback = function()
+        vim.opt_local.foldmethod = "syntax"
+    end,
+    group=marker,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "h",
+    callback = function()
+        vim.opt_local.foldmethod = "syntax"
+    end,
+    group=marker,
+})
+
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "lua",
     callback = function()
