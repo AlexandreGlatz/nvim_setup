@@ -56,7 +56,7 @@ end
 
 local function modified_flag()
   if vim.bo.modified then
-    return " 󰽂 " --  = modified icon (Nerd Fonts)
+    return " 󰽂 " 
   else
     return ""
   end
@@ -65,6 +65,7 @@ end
 function M.statusline()
   return table.concat({
     "%#StatusLine#",
+    "%#ModeLine#",
     mode(),
     " %#StatusLinePath#",
     filepath(),

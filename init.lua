@@ -161,14 +161,16 @@ vim.cmd('iabbrev ccopy Copyright by Alexandre Glatz, All rights reserved')
 -- }}}
 
 -- COLORS -- {{{
-colors = require("hyprColors")
+-- colors = require("hyprColors")
+colors = { ["primary"] = "#8ecae6", ["background"] = "#023047" }
 -- }}}
 
 -- STATUSLINE -- {{{
 local statusline = require("statusline")
 vim.o.statusline = "%!v:lua.require'statusline'.statusline()"
 
-vim.api.nvim_set_hl(0, "StatusLine", { fg = "#ffffff", bg = "#3a3a3a" })
+vim.api.nvim_set_hl(0, "StatusLine", { fg = "#ffffff", bg = "NONE" })
+vim.api.nvim_set_hl(0, "ModeLine", { fg = "#ffffff", bg = "#3a3a3a" })
 vim.api.nvim_set_hl(0, "StatusLinePath", { fg = "#a9a9a9", bg = "#3a3a3a" })
 vim.api.nvim_set_hl(0, "StatusLineFile", { fg = "#ffffff", bg = "#3a3a3a", bold = true })
 vim.api.nvim_set_hl(0, "StatusLineFill", { fg = "NONE", bg = "NONE" })
