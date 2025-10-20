@@ -1,24 +1,31 @@
---  _   _                 _             _                
--- | \ | | ___  _____   _(_)_ __ ___   | |   _   _  __ _ 
--- |  \| |/ _ \/ _ \ \ / / | '_ ` _ \  | |  | | | |/ _` |
--- | |\  |  __/ (_) \ V /| | | | | | |_| |__| |_| | (_| |
--- |_| \_|\___|\___/ \_/ |_|_| |_| |_(_)_____\__,_|\__,_|
+--   _   _                 _             _             
+--  | \ | | ___  _____   _(_)_ __ ___   | |_   _  __ _ 
+--  |  \| |/ _ \/ _ \ \ / / | '_ ` _ \  | | | | |/ _` |
+--  | |\  |  __/ (_) \ V /| | | | | | |_| | |_| | (_| |
+--  |_| \_|\___|\___/ \_/ |_|_| |_| |_(_)_|\__,_|\__,_|
 --
 --	Setup by Alexandre Glatz (2025)
------------------------------------------------
+-------------------------------------------------------
 
 print(">^.^<")
 
 -- OPTIONS -- {{{
-vim.opt.number = true		        -- Set numbers on left 
-vim.opt.numberwidth = 4		        -- Set numbers' width
+vim.opt.number = true		    -- Set numbers on left 
+vim.opt.numberwidth = 4		    -- Set numbers' width
 vim.opt.wrap = true                 -- Set wrap
-vim.opt.linebreak = true	        -- Set linebreak to word
+vim.opt.linebreak = true	    -- Set linebreak to word
 vim.opt.tabstop = 4                 -- Set tab size
-vim.opt.expandtab = true	        -- Set tabs as white space
-vim.opt.softtabstop = 4		        -- Set multiple spaces as a tab
+vim.opt.expandtab = true	    -- Set tabs as white space
+vim.opt.softtabstop = 4		    -- Set multiple spaces as a tab
 vim.opt.shiftwidth = 4              -- Set width size for autoindent
 vim.opt.clipboard = "unnamedplus"   -- Yank to clipboard
+vim.opt.hlsearch=true               -- Highlight search matches
+vim.opt.incsearch=true              -- Highlight next match
+vim.g.netrw_liststyle = 3
+vim.g.netrw_winsize = 15
+vim.g.netrw_banner = 0
+vim.g.netrw_browse_split = 4
+
 -- }}}
 
 -- LEADERS -- {{{
@@ -38,6 +45,8 @@ vim.keymap.set('n', '<Leader>"', 'viw<esc>a"<esc>bi"<esc>lel', {desc = 'put word
 vim.keymap.set('n','<Leader>\'','viw<esc>a\'<esc>bi\'<esc>lel',{desc = 'put word in quotes'})
 vim.keymap.set('n','<Leader>a','ggvG$',{desc='select whole file'})
 vim.keymap.set('n','<Leader><Tab>','i<Tab><esc>',{desc='tab in normal'})
+vim.keymap.set('n','<Leader>;',function() vim.cmd([[:execute "normal! mqA;\<esc>`q"]]) end,{desc='semicolon at end of line'})
+--vim.keymap.set('n','<Leader>w')
 
 vim.keymap.set('v','"', '<esc>`<i"<esc>`>a"<esc>',{desc = 'put selection in double quotes'})
 vim.keymap.set('v','\'', '<esc>`<i\'<esc>`>a\'<esc>',{desc = 'put selection in double quotes'})
@@ -70,6 +79,13 @@ vim.keymap.set('','<Right>','<nop>',{desc = 'deactivate arrows'})
 
 -- AUTOCMD -- {{{
 local generalSettingsGroup = vim.api.nvim_create_augroup('General settings', {clear = true})
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  pattern = "*",
+  callback = function()
+    vim.cmd("Vex")
+  end,
+})
 
 --comments --------------------------------- {{{
 vim.api.nvim_create_autocmd("FileType", {
@@ -151,6 +167,15 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
     group=marker,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "toml",
+    callback = function()
+        vim.opt_local.foldmethod = "marker"
+    end,
+    group=marker,
+})
+
 -- }}}
 
 -- }}}
@@ -162,7 +187,7 @@ vim.cmd('iabbrev ccopy Copyright by Alexandre Glatz, All rights reserved')
 
 -- COLORS -- {{{
 -- colors = require("hyprColors")
-colors = { ["primary"] = "#8ecae6", ["background"] = "#023047" }
+colors = { ["primary"] = "#e69875", ["background"] = "#023047" }
 -- }}}
 
 -- STATUSLINE -- {{{
@@ -182,13 +207,18 @@ vim.api.nvim_set_hl(0, "StatusLineEnd", { fg = colors["primary"], bg = "NONE" })
 -- }}}
 
 -- HIGHLIGHTS -- {{{
-vim.api.nvim_set_hl(0, "NonText", { ctermbg = "NONE" })
-vim.api.nvim_set_hl(0, "Normal", { ctermbg = "NONE" })
-vim.api.nvim_set_hl(0, "NormalNC", { ctermbg = "NONE" })
-vim.api.nvim_set_hl(0, "SignColumn", { ctermbg = "NONE", ctermfg = "NONE" })
-vim.api.nvim_set_hl(0, "Pmenu", { ctermbg = "NONE", ctermfg = "NONE" })
-vim.api.nvim_set_hl(0, "FloatBorder", { ctermbg = "NONE", ctermfg = "NONE" })
-vim.api.nvim_set_hl(0, "NormalFloat", { ctermbg = "NONE", ctermfg = "NONE"})
-vim.api.nvim_set_hl(0, "TabLine", { ctermbg = "NONE", ctermfg = "NONE" })
+--vim.api.nvim_set_hl(0, "NonText", { ctermbg = "NONE" })
+--vim.api.nvim_set_hl(0, "Normal", { ctermbg = "NONE" })
+--vim.api.nvim_set_hl(0, "NormalNC", { ctermbg = "NONE" })
+--vim.api.nvim_set_hl(0, "SignColumn", { ctermbg = "NONE", ctermfg = "NONE" })
+--vim.api.nvim_set_hl(0, "Pmenu", { ctermbg = "NONE", ctermfg = "NONE" })
+--vim.api.nvim_set_hl(0, "FloatBorder", { ctermbg = "NONE", ctermfg = "NONE" })
+--vim.api.nvim_set_hl(0, "NormalFloat", { ctermbg = "NONE", ctermfg = "NONE"})
+--vim.api.nvim_set_hl(0, "TabLine", { ctermbg = "NONE", ctermfg = "NONE" })
 
 -- }}}
+vim.api.nvim_set_hl(0, "Normal", {bg = "none"})
+vim.api.nvim_set_hl(0, "NormalFloat", {bg = "none"})
+
+
+
