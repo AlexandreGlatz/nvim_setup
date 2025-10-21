@@ -1,0 +1,6 @@
+require('init.options')
+require('init.abbrevs')
+require('init.autocmd')
+require('init.highlights')
+require('init.keymaps')
+require('init.statusLineCommands')
