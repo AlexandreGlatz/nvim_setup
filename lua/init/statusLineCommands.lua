@@ -1,7 +1,7 @@
 -- STATUSLINE 
 
 -- colors = require("hyprColors")
-colors = { ["primary"] = "#e69875", ["background"] = "#023047" }
+colors = { ["primary"] = "#e69875", ["background"] = "#3a3a3a" }
 
 local statusline = require("statusline")
 vim.o.statusline = "%!v:lua.require'statusline'.statusline()"

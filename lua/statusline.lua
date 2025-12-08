@@ -3,24 +3,24 @@ local M = {}
 -- Icons (using Nerd Fonts)
 local icons = {
     mode = {
-        n = "  NORMAL", -- NORMAL
-        i = "  INSERT", -- INSERT
-        v = "  VISUAL", -- VISUAL
-        V = "  V-LINE", -- V-LINE
+        n = "  NORMAL",        -- NORMAL
+        i = "  INSERT",        -- INSERT
+        v = "  VISUAL",        -- VISUAL
+        V = "  V-LINE",        -- V-LINE
         ["\22"] = "  V-BLOCK", -- V-BLOCK
-        c = "  COMMAND", -- COMMAND
-        t = "  TERMINAL", -- TERMINAL
+        c = "  COMMAND",       -- COMMAND
+        t = "  TERMINAL",      -- TERMINAL
     },
-    git = " ", -- Git branch icon
+    git = " ",                 -- Git branch icon
     diagnostics = {
-        error = " ", -- Error icon
-        warn = " ",  -- Warning icon
+        error = " ",           -- Error icon
+        warn = " ",            -- Warning icon
     },
 }
 
 local function mode()
   local current_mode = vim.api.nvim_get_mode().mode
-  return icons.mode[current_mode] or " " -- Default icon
+  return icons.mode[current_mode] or " " 
 end
 
 local function filename()
@@ -77,12 +77,13 @@ function M.statusline()
     git_branch(),
     " ",
     " %#StatusLineEnd#",
+    " ",
+    diagnostics(),
     " %#StatusLineFill# %=",
     " %#StatusLineInfo#",
     " ",
     linecol(),
     " ",
-    diagnostics(),
   })
 end
 

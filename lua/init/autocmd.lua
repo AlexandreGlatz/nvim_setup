@@ -1,9 +1,19 @@
 -- AUTOCMD -- 
+
 local generalSettingsGroup = vim.api.nvim_create_augroup('General settings', {clear = true})
 
 vim.api.nvim_create_autocmd("VimEnter", {
   pattern = "*",
   callback = function()
+    local netrw_open = false
+    for _, win in ipairs(vim.api.nvim_list_wins()) do 
+        local buf = vim.api.nvim_win_get_buf(win)
+        if vim.bo[buf].filetype == 'netrw' then
+            netrw_open = true
+            break
+        end
+    end
+
     vim.cmd("Vex")
   end,
 })

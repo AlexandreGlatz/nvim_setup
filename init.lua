@@ -10,10 +10,7 @@
 print(">^.^<")
 
 require("init")
+require("mason").setup()
+require("packages")
+
 require("everforest").load()
-require("everforest.lualine").setup({
-  options = {
-    -- ... other configuration
-    theme = "everforest", -- Can also be "auto" to detect automatically.
-  }
-})
