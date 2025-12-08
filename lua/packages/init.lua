@@ -1,0 +1,7 @@
+require("packages.auto-cmp")
+require("packages.dapSetup")
+require("packages.lsp")
+require("packages.mini-icons")
+require("packages.netrw-nvim")
+require("packages.scope")
+require("packages.bufferline")
