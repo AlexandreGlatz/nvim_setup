@@ -1,3 +1,4 @@
+require('init.add')
 require('init.options')
 require('init.abbrevs')
 require('init.autocmd')

@@ -1,0 +1,22 @@
+vim.pack.add({
+    'https://github.com/goolord/alpha-nvim.git',
+    {src='https://github.com/saghen/blink.cmp.git',
+    version='v1'},
+    'https://github.com/akinsho/bufferline.nvim.git',
+    'https://github.com/nvimdev/dashboard-nvim.git',
+    'https://github.com/atiladefreitas/dooing.git',
+    'https://github.com/neanias/everforest-nvim.git',
+    'https://github.com/mason-org/mason.nvim.git',
+    'https://github.com/nvim-mini/mini.nvim.git',
+    'https://github.com/nvim-mini/mini.icons.git',
+    'https://github.com/mfussenegger/nvim-dap.git',
+    'https://github.com/rcarriga/nvim-dap-ui.git',
+    'https://github.com/neovim/nvim-lspconfig.git',
+    'https://github.com/nvim-neotest/nvim-nio.git',
+    'https://github.com/nvim-tree/nvim-tree.lua.git',
+    'https://github.com/nvim-tree/nvim-web-devicons.git',
+    'https://github.com/nvim-lua/plenary.nvim.git',
+    'https://github.com/tiagovla/scope.nvim.git',
+    'https://github.com/nvim-telescope/telescope.nvim.git',
+    'https://github.com/rachartier/tiny-code-action.nvim.git'
+})
