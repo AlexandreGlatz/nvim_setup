@@ -12,13 +12,18 @@ vim.opt.hlsearch=true               -- Highlight search matches
 vim.opt.incsearch=true              -- Highlight next match
 vim.opt.laststatus = 3
 --vim.opt.showtabline = 2
-vim.g.netrw_liststyle = 3
-vim.g.netrw_winsize = 15
-vim.g.netrw_banner = 0
-vim.g.netrw_browse_split = 4
+--vim.g.netrw_liststyle = 3
+--vim.g.netrw_winsize = 15
+--vim.g.netrw_banner = 0
+--vim.g.netrw_browse_split = 4
 
+--vim.o.guifont = "Source Code Pro:h40"
 
- 
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+vim.opt.termguicolors = true
+
 -- LEADERS -- {{{
 vim.g.mapleader = ' '               -- Set <Leader> to space
 vim.g.maplocalleader = ','          -- Set Local Leader to ,

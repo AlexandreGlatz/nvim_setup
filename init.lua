@@ -4,13 +4,14 @@
 --  | |\  |  __/ (_) \ V /| | | | | | |_| | |_| | (_| |
 --  |_| \_|\___|\___/ \_/ |_|_| |_| |_(_)_|\__,_|\__,_|
 --
---	Setup by Alexandre Glatz (2025)
+--	Setup by Alexandre Glatz (2026)
 -------------------------------------------------------
 
 print(">^.^<")
 
 require("init")
 require("mason").setup()
+require("everforest").load()
 require("packages")
 
-require("everforest").load()
+vim.api.nvim_set_hl(0, "DashboardHeader", { fg = "#83C092" })

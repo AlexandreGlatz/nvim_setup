@@ -2,7 +2,7 @@
 
 local generalSettingsGroup = vim.api.nvim_create_augroup('General settings', {clear = true})
 
-vim.api.nvim_create_autocmd("VimEnter", {
+--[[vim.api.nvim_create_autocmd("VimEnter", {
   pattern = "*",
   callback = function()
     local netrw_open = false
@@ -16,44 +16,19 @@ vim.api.nvim_create_autocmd("VimEnter", {
 
     vim.cmd("Vex")
   end,
-})
+})]]
 
 --comments --------------------------------- {{{
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = "c",
+    pattern = "c, h, cpp, hpp, cs",
     callback = function()
         vim.keymap.set("n", "<localleader>c", "^i//<esc>",{buffer=true})
+        vim.keymap.set("v", "<localleader>c",  "I//<esc>", {buffer=true})
+        vim.keymap.set("n", "<localleader>sr", ":lsp restart ccls<CR>", {buffer=true})
     end,
     group=generalSettingsGroup,
 })
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "cpp",
-    callback = function()
-        vim.keymap.set("n", "<localleader>c", "^i//<esc>",{buffer=true})
-    end,
-    group=generalSettingsGroup,
-})
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "h",
-    callback = function()
-        vim.keymap.set("n", "<localleader>c", "^i//<esc>",{buffer=true})
-    end,
-    group=generalSettingsGroup,
-})
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "hpp",
-    callback = function()
-        vim.keymap.set("n", "<localleader>c", "^i//<esc>",{buffer=true})
-    end,
-    group=generalSettingsGroup,
-})
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "cs",
-    callback = function()
-        vim.keymap.set("n", "<localleader>c", "^i//<esc>",{buffer=true})
-    end,
-    group=generalSettingsGroup,
-})
+
 --}}}
 
 --foldmethods --------------------------------- {{{

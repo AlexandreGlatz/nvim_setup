@@ -4,7 +4,7 @@ require("scope").setup({
 
     save_session = true,
 
-    exclude_filetypes = {"netrw"},
+    exclude_filetypes = {"netrw", "bash"},
 
     scope_name = function()
         return vim.fn.getcwd()

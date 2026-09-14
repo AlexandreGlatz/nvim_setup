@@ -3,11 +3,11 @@ local M = {}
 -- Icons (using Nerd Fonts)
 local icons = {
     mode = {
-        n = "  NORMAL",        -- NORMAL
-        i = "  INSERT",        -- INSERT
-        v = "  VISUAL",        -- VISUAL
-        V = "  V-LINE",        -- V-LINE
-        ["\22"] = "  V-BLOCK", -- V-BLOCK
+        n = "  NORMAL",        -- NORMAL
+        i = " 󰗧 INSERT",        -- INSERT
+        v = " 󰒅 VISUAL",        -- VISUAL
+        V = " 󰒆 V-LINE",        -- V-LINE
+        ["\22"] = " 󰩬 V-BLOCK", -- V-BLOCK
         c = "  COMMAND",       -- COMMAND
         t = "  TERMINAL",      -- TERMINAL
     },
